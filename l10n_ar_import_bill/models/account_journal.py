@@ -3,8 +3,17 @@
 import base64
 from io import BytesIO
 
-import pandas as pd
+import logging
+
 from odoo import _, models
+
+_logger = logging.getLogger(__name__)
+
+try:
+    import pandas as pd
+except Exception as e:  # ImportError or numpy ABI mismatch (ValueError)
+    pd = None
+    _logger.warning("l10n_ar_import_bill: pandas unavailable (%s); ARCA spreadsheet import disabled", e)
 from odoo.exceptions import UserError
 
 # Los formatos de planilla que puede tener un listado de ARCA. Cualquier otro
